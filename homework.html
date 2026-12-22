@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 1 堂作業</title>
+<style>
+body { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; color: #14203a; font: 1.125rem/1.8 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+h1 { font-size: 2.25rem; line-height: 1.3; margin: 0 0 1.5rem; }
+h2 { font-size: 1.6rem; line-height: 1.4; margin: 3rem 0 1rem; }
+h3 { font-size: 1.25rem; margin: 2rem 0 .75rem; }
+a { color: #1b3a8a; }
+li { margin: .35rem 0; }
+code { font-family: Menlo, Consolas, "PingFang TC", "Microsoft JhengHei", monospace; font-size: .92em; background: #eef2f8; padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: #eef2f8; padding: 1rem 1.25rem; overflow-x: auto; line-height: 1.6; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .9rem .6rem 0; border-bottom: 1px solid #b9c3d6; }
+blockquote { margin: 1rem 0; padding: .75rem 1.25rem; background: #fff3bf; }
+.checks { list-style: none; padding: 0; }
+.checks label { display: flex; gap: .7rem; cursor: pointer; }
+.checks input { width: 1.2rem; height: 1.2rem; margin-top: .42rem; flex: none; }
+@media print { body { padding: 0; font-size: 11pt; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<h1>第 1 堂作業</h1>
+<p>先做基本題，大約 30 分鐘。加分和挑戰有空再做。</p>
+<h2>一定要做：註冊 GitHub</h2>
+<p>明天要用它把你的網站放上網路。已經有帳號的人，確認自己能登入就好。</p>
+<ol><li>打開 <a href="https://github.com/signup">github.com/signup</a>。</li><li>照畫面填 Email、密碼和使用者名稱（Username）。畫面順序可能會不一樣，照著填就好。也可以按「Continue with Google」，用 Google 帳號註冊。</li><li>GitHub 會要你驗證信箱。打開它寄來的信，照信裡的指示做。找不到信，先看垃圾郵件。</li></ol>
+<p>使用者名稱要想一下，因為它會變成你的網址：<code>https://使用者名稱.github.io</code>。</p>
+<ul><li>只能用英文、數字和連字號 <code>-</code></li><li>不要放生日、電話或身分證字號</li><li>選一個你願意寫在履歷上的名字</li></ul>
+<ul class="checks"><li><label><input type="checkbox" /> <span>我能登入 GitHub</span></label></li><li><label><input type="checkbox" /> <span>我把帳號和密碼記在安全的地方</span></label></li></ul>
+<h2>基本題：把網站變成你的</h2>
+<p>課堂上已經做到的，檢查一次就好。</p>
+<ol><li>用 JavaScript 把標題換成你的名字。</li><li>用 JavaScript 把介紹換成一句自己的話。想不到的話，用這個句型：「白天＿＿，現在在學＿＿。」</li><li>原本那行 <code>console.log</code> 留著，下面再加一行，顯示你今天學會的一件事。</li></ol>
+<p>做到這些就完成：</p>
+<ul class="checks"><li><label><input type="checkbox" /> <span>重新整理網頁，標題和介紹都是你寫的</span></label></li><li><label><input type="checkbox" /> <span>Console 有兩句你寫的話</span></label></li><li><label><input type="checkbox" /> <span>Console 沒有紅字</span></label></li><li><label><input type="checkbox" /> <span>三張卡片的內容是你自己的</span></label></li></ul>
+<h2>加分題：還有兩個地方也寫著「你的名字」</h2>
+<p>導覽列左上角和網頁最下面，都還寫著「你的名字」。</p>
+<ol><li>在 <code>index.html</code> 找到這兩個地方的 id。</li><li>用今天的方法，把它們換成你的名字。</li></ol>
+<p>做到這些就完成：</p>
+<ul class="checks"><li><label><input type="checkbox" /> <span>左上角和最下面都是你的名字</span></label></li><li><label><input type="checkbox" /> <span>這兩個地方都是用 <code>main.js</code> 換的，沒有動 HTML</span></label></li></ul>
+<p>做完想一下：哪天你想改名字，總共要改幾個地方？明天會解決這個麻煩。</p>
+<h2>挑戰題：修好 bug-home</h2>
+<ol><li>用 VS Code 開啟 <code>bug-home</code> 資料夾（跟 <code>my-site</code> 放在一起），打開 <code>index.html</code>，按 Go Live。</li><li>打開 Console，裡面有兩個地方壞掉，修好它們。<strong>一次只改一個，改完就存檔再看。</strong></li></ol>
+<p>做到這些就完成：</p>
+<ul class="checks"><li><label><input type="checkbox" /> <span>標題變成「小美咖啡」</span></label></li><li><label><input type="checkbox" /> <span>下面那一行變成「星期三公休。」</span></label></li><li><label><input type="checkbox" /> <span>你能說出兩個錯誤各是什麼</span></label></li></ul>
+<p>提示：第一個錯誤跟檔名有關。一開始可能有兩行紅字，只要都在講 <code>mian.js</code>，就算同一個錯誤。修好它，第二個錯誤才會出現。</p>
+<h2>怎麼交</h2>
+<p>傳兩樣東西到老師指定的地方：</p>
+<ol><li>一張 <code>my-site</code> 的截圖，要同時看到網頁和 Console。Windows 按 <code>Win</code> <code>Shift</code> <code>S</code>，Mac 按 <code>⌘</code> <code>Shift</code> <code>4</code>，再拖出範圍。</li><li>一句話：今天哪裡卡最久？</li></ol>
+</body>
+</html>

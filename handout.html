@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 1 堂講義：讓網頁叫出你的名字</title>
+<style>
+body { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; color: #14203a; font: 1.125rem/1.8 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+h1 { font-size: 2.25rem; line-height: 1.3; margin: 0 0 1.5rem; }
+h2 { font-size: 1.6rem; line-height: 1.4; margin: 3rem 0 1rem; }
+h3 { font-size: 1.25rem; margin: 2rem 0 .75rem; }
+a { color: #1b3a8a; }
+li { margin: .35rem 0; }
+code { font-family: Menlo, Consolas, "PingFang TC", "Microsoft JhengHei", monospace; font-size: .92em; background: #eef2f8; padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: #eef2f8; padding: 1rem 1.25rem; overflow-x: auto; line-height: 1.6; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .9rem .6rem 0; border-bottom: 1px solid #b9c3d6; }
+blockquote { margin: 1rem 0; padding: .75rem 1.25rem; background: #fff3bf; }
+.checks { list-style: none; padding: 0; }
+.checks label { display: flex; gap: .7rem; cursor: pointer; }
+.checks input { width: 1.2rem; height: 1.2rem; margin-top: .42rem; flex: none; }
+@media print { body { padding: 0; font-size: 11pt; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<h1>第 1 堂講義：讓網頁叫出你的名字</h1>
+<p>今天你寫了第一行 JavaScript，把網頁的標題換成自己的名字。這份講義照著做，就能從頭再做一遍。</p>
+<h2>先準備檔案</h2>
+<ol><li>下載老師給的 <code>lesson-01-student.zip</code>，解壓縮。Windows 要按右鍵，選「解壓縮全部」。</li><li>打開 VS Code，選「檔案」→「開啟資料夾」（英文版是 File → Open Folder），選裡面的 <code>my-site</code>。如果問你信不信任這個資料夾的作者，選「是」，這是老師給的檔案。</li><li>左邊要看到 <code>css</code>、<code>images</code>、<code>index.html</code>。</li><li>點 <code>index.html</code>，再按右下角的 <strong>Go Live</strong>。</li></ol>
+<p>瀏覽器會出現導覽列和頁尾，中間空空的。這樣就對了。</p>
+<p>如果右下角沒有 Go Live，先檢查第 2 步是不是開了「資料夾」，不是只開一個檔案。</p>
+<h2>第一步：補上主視覺和卡片</h2>
+<p>在 <code>index.html</code> 找到「任務 1」的註解。在它下面的 <code>section</code> 裡寫：</p>
+<pre><code>&lt;h1 id="title" class="display-4 fw-bold"&gt;我的個人網站&lt;/h1&gt;
+&lt;p id="intro" class="fs-4"&gt;這裡之後會放一句自我介紹。&lt;/p&gt;
+&lt;a class="btn btn-primary btn-lg" href="#learning"&gt;看我在學什麼&lt;/a&gt;</code></pre>
+<p><code>id="title"</code> 和 <code>id="intro"</code> 先照老師的取，後面的程式會用到這兩個名字。</p>
+<h3>補充：自己取名的時候</h3>
+<p>名字有兩個以上的單字時，常見的寫法有兩種：</p>
+<div class="table"><table><thead><tr><th>寫法</th><th>例子</th><th>怎麼寫</th></tr></thead><tbody><tr><td>駝峰式</td><td><code>aboutMe</code></td><td>第二個單字開始，開頭大寫</td></tr><tr><td>用 <code>-</code> 分隔</td><td><code>about-me</code></td><td>全部小寫，中間加減號</td></tr></tbody></table></div>
+<p>兩種都對，選一種，整個網站用同一種就好。這份教材的 id 都用 <code>-</code> 分隔，例如 <code>nav-name</code>。</p>
+<p>取名時記得：</p>
+<ul><li>用英文，開頭不要用數字</li><li>不要有空格</li><li>大小寫不同，就是不同的名字：<code>Title</code> 和 <code>title</code> 不一樣</li><li>同一頁裡，一個 id 只能用一次</li></ul>
+<p>再找到「任務 2」，在「最近在學」這個標題下面寫：</p>
+<pre><code>&lt;div class="row g-4"&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;div class="card h-100 p-4"&gt;
+      &lt;h3&gt;HTML&lt;/h3&gt;
+      &lt;p class="mb-0"&gt;把標題、段落和圖片放到網頁上。&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>選上面程式的第 2 到第 7 行，複製，在第 7 行下面再貼兩次，總共三張。再換成你的內容。</p>
+<p>存檔，把瀏覽器視窗拉窄。卡片從一排三張變成一排一張，就成功了。</p>
+<h2>第二步：連上 JavaScript</h2>
+<p>先認識 Console（主控台）。它是瀏覽器裡的一個小視窗，程式會在這裡留話給你。</p>
+<ul><li>Windows：點一下網頁，按 <code>Ctrl</code> <code>Shift</code> <code>J</code></li><li>Mac：點一下網頁，按 <code>⌥</code> <code>⌘</code> <code>J</code></li></ul>
+<p>接著做這幾件事：</p>
+<ol><li>在 VS Code 左邊的空白處按右鍵，選「新增資料夾」，取名 <code>js</code>。</li><li>在 <code>js</code> 上按右鍵，選「新增檔案」，取名 <code>main.js</code>。</li><li>在 <code>main.js</code> 寫下面這行，存檔：</li></ol>
+<pre><code>console.log("JS 已經連上");</code></pre>
+<p><code>console.log("…")</code> 的意思是：把引號裡的字，顯示在 Console。</p>
+<p>這時候 Console <strong>還不會</strong>出現這句話，因為網頁不知道有這個檔案。</p>
+<p>回到 <code>index.html</code>，在 <code>&lt;head&gt;</code> 裡找到自己的 CSS 那一行。下面第一行本來就有，<strong>只要加第二行</strong>：</p>
+<pre><code>&lt;link rel="stylesheet" href="./css/style.css" /&gt;
+&lt;script src="./js/main.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>存檔，再看 Console。出現「JS 已經連上」就成功了。</p>
+<div class="table"><table><thead><tr><th>這個字</th><th>意思</th></tr></thead><tbody><tr><td><code>script</code></td><td>這裡有一個 JavaScript 檔</td></tr><tr><td><code>src</code></td><td>檔案放在哪裡</td></tr><tr><td><code>defer</code></td><td>等網頁都讀完，再開始做事</td></tr></tbody></table></div>
+<p>Console 裡如果有一句 <code>Live reload enabled</code>，那是 Go Live 工具印的，不用理它。</p>
+<h3>沒有出現？</h3>
+<ol><li>兩個檔案都存檔了嗎？</li><li>檔名是 <code>main.js</code> 嗎？有沒有打成 <code>mian.js</code>？</li><li>它在 <code>js</code> 資料夾裡面嗎？</li></ol>
+<h2>第三步：換掉標題</h2>
+<p>在 <code>main.js</code> 空一行，接著寫。把「王小明」換成你的名字：</p>
+<pre><code>document.querySelector("#title").textContent = "我是王小明";</code></pre>
+<p>這一行用中文念就是：<strong>在這個網頁裡，找到 id 是 title 的東西，把它裡面的文字換成「我是王小明」。</strong></p>
+<div class="table"><table><thead><tr><th>這一段</th><th>意思</th></tr></thead><tbody><tr><td><code>document</code></td><td>在這個網頁裡</td></tr><tr><td><code>querySelector("#title")</code></td><td>幫我找 id 是 title 的東西</td></tr><tr><td><code>textContent</code></td><td>它裡面的文字</td></tr><tr><td><code>=</code></td><td>換成右邊的</td></tr></tbody></table></div>
+<p><code>#title</code> 跟 CSS 的寫法一樣，井字號代表 id。文字前後要有英文的引號。</p>
+<p>介紹那一句用同樣的方法：</p>
+<pre><code>document.querySelector("#intro").textContent = "白天上班，晚上學做網頁。";</code></pre>
+<h2>第四步：看懂紅字</h2>
+<p>打錯字時，Console 會出現紅字。先看兩個地方：<strong>第幾行</strong>（在紅字最右邊），還有<strong>有沒有看過的字</strong>。</p>
+<div class="table"><table><thead><tr><th>紅字裡有這個</th><th>意思</th><th>先檢查</th></tr></thead><tbody><tr><td><code>null</code></td><td>沒有找到東西</td><td>id 有沒有打錯、有沒有 <code>#</code></td></tr><tr><td><code>is not defined</code></td><td>它不認識這個名字</td><td>指令的拼字、文字有沒有引號</td></tr><tr><td><code>is not a function</code></td><td>動作的名字打錯了</td><td><code>querySelector</code> 的大小寫；<code>document</code> 全部小寫</td></tr><tr><td><code>SyntaxError</code></td><td>符號打錯或少打</td><td>引號和括號要用英文輸入法，而且要成對</td></tr><tr><td><code>404</code></td><td>找不到檔案</td><td>檔名和資料夾</td></tr></tbody></table></div>
+<p>例如 <code>main.js:3</code> 的意思是：去看 <code>main.js</code> 的第 3 行。</p>
+<p>看到紅字不用慌，它在告訴你去哪裡找。</p>
+<h3>沒有紅字，標題也沒變？</h3>
+<p>先確定兩個檔案都存檔了，再看這兩個地方：</p>
+<ol><li><code>"#title"</code> 有沒有漏掉 <code>#</code>？漏掉的話，改到的會是瀏覽器分頁上的名字。</li><li><code>textContent</code> 的 C 有沒有大寫？</li></ol>
+<h3>課堂練習 bug-hunt</h3>
+<p>用 VS Code 開啟 <code>bug-hunt</code> 資料夾（跟 <code>my-site</code> 放在一起），按 Go Live，看紅字去修。標題變成「小明早餐店」就成功。做完記得重新開啟 <code>my-site</code>。</p>
+<h2>你做到了嗎？</h2>
+<ul class="checks"><li><label><input type="checkbox" /> <span>Console 出現你自己寫的話</span></label></li><li><label><input type="checkbox" /> <span>標題變成你的名字</span></label></li><li><label><input type="checkbox" /> <span>介紹換成你寫的一句話</span></label></li><li><label><input type="checkbox" /> <span>Console 沒有紅字</span></label></li></ul>
+<h2>課後看這兩個就好</h2>
+<ul><li>影片：<a href="https://www.youtube.com/watch?v=z0FLlmz-0XA&amp;t=29s">GrandmaCan 的 JavaScript 教學，看 0:29 到 6:23</a>。再看一次 JavaScript 能做什麼。</li><li>文章：<a href="https://developer.mozilla.org/zh-TW/docs/Learn_web_development/Core/Scripting/What_went_wrong">MDN：出了什麼問題？</a>。只看怎麼打開 Console、怎麼找行號。裡面的程式有很多還沒教，跳過就好。</li></ul>
+</body>
+</html>
